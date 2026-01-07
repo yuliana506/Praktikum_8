@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Sederhana</title>
+    <style>
+        /* CSS untuk tampilan */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+        .calculator {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        label, input {
+            display: block;
+            margin-bottom: 10px;
+        }
+        input[type="number"], input[type="text"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .buttons button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #5cb85c;
+            color: white;
+            transition: background-color 0.2s;
+        }
+        .buttons button:hover {
+            background-color: #4cae4c;
+        }
+        #hasil {
+            font-weight: bold;
+            background-color: #e9e9e9;
+        }
+        .footer-info {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8em;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Kalkulator Sederhana</h2>
+
+    <label for="bil1">Bilangan 1:</label>
+    <input type="number" id="bil1" value="0">
+
+    <label for="bil2">Bilangan 2:</label>
+    <input type="number" id="bil2" value="0">
+
+    <div class="buttons">
+        <button onclick="hitung('+')">+</button>
+        <button onclick="hitung('-')">-</button>
+        <button onclick="hitung('*')">x</button>
+        <button onclick="hitung('/')">/</button>
+    </div>
+
+    <label for="hasil">Hasil:</label>
+    <input type="text" id="hasil" readonly>
+
+    <div class="footer-info">
+        <SCRIPT LANGUAGE = "JavaScript">
+            </SCRIPT>
+    </div>
+</div>
+
+<script>
+    function hitung(operator) {
+        // Ambil nilai dari input Bilangan 1 dan Bilangan 2
+        let bil1 = parseFloat(document.getElementById('bil1').value);
+        let bil2 = parseFloat(document.getElementById('bil2').value);
+        let hasil;
+
+        // Validasi: Cek apakah input adalah angka yang valid
+        if (isNaN(bil1) || isNaN(bil2)) {
+            document.getElementById('hasil').value = "Input Tidak Valid";
+            return;
+        }
+
+        // Logika Aritmatika berdasarkan operator
+        switch (operator) {
+            case '+':
+                hasil = bil1 + bil2;
+                break;
+            case '-':
+                hasil = bil1 - bil2;
+                break;
+            case '*':
+                hasil = bil1 * bil2;
+                break;
+            case '/':
+                if (bil2 === 0) {
+                    hasil = "Error: Pembagian dengan nol";
+                } else {
+                    hasil = bil1 / bil2;
+                }
+                break;
+            default:
+                hasil = "Operator Tidak Dikenal";
+        }
+
+        // Tampilkan hasil di text box 'hasil'
+        document.getElementById('hasil').value = hasil;
+    }
+</script>
+
+</body>
+</html>

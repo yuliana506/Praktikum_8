@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Praktikum 8</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <div class="container">
+            <h2>Konversi Nilai</h2>
+            <label for="nilaiAngka">Masukkan Nilai Angka (0-100):</label>
+            <input type="number" id="nilaiAngka" name="nilaiAngka" min="0" max="100" placeholder="Contoh: 75" type="number">
+            <button onclick="KonversiNilai()">Konversi</button>
+            <div id="hasil">
+                Nilai huruf Anda: -
+
+            </div>
+            <div class="rentang">
+                ##Kriteria Konversi
+                * 81-100: A
+                * 71-80: AB
+                * 66-70: B
+                * 61-65: BC
+                * 56-60: C
+                * 41-55: D
+                * 0-40: E
+            </div>
+        </div>
+        <script src="js/script.js"></script>
+    </body>
+</html>
